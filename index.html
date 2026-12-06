@@ -27,7 +27,6 @@
  "@type": "Plumber",
  "name": "Maison Barek",
  "alternateName": "B Plomberie & Chauffage",
- "slogan": "Plombier de parole.",
  "description": "Plombier artisan depuis 2016. Fuites, WC, mitigeurs, chauffe-eau, radiateurs électriques et rénovation de salle de bain, de Gagny à Val d'Europe. Prix tout compris : main d'œuvre, déplacement et fournitures.",
  "telephone": "+33660111480",
  "email": "B.plomberie.chauffage@gmail.com",
@@ -563,6 +562,9 @@ section{padding:84px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips li{padding:5px 11px;border:1px solid var(--rule);background:var(--sheet);font-size:.78rem;font-weight:600;white-space:nowrap;font-variant-numeric:lining-nums}
 .chips li span{color:var(--muted);font-weight:500;margin-right:6px}
+.chips a{text-decoration:none}
+.chips a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.intro p b{font-size:1.02rem}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
 .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}
@@ -688,9 +690,11 @@ section{padding:84px 0}
 @media (max-width:420px){.finder-form .btn{padding:0 14px}.finder-form .cb input{font-size:1.1rem}}
 .map{margin:0;display:flex;flex-direction:column;gap:8px}
 .map-svg{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--mist)}
-.map figcaption{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
-.sw{display:inline-block;width:14px;height:14px;border:1px solid var(--rule);vertical-align:middle}
-.sw.on{background:#c3c9ee}.sw.off{background:#e2e3ec;margin-left:10px}
+.map figcaption{font-size:.84rem;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.map figcaption .lg{display:flex;align-items:center;gap:8px}
+.map figcaption .lg-hint{font-size:.8rem}
+.sw{display:inline-block;flex:none;width:14px;height:14px;border:1px solid var(--rule)}
+.sw.on{background:#c3c9ee}.sw.off{background:#e2e3ec}
 .map-note{min-height:1.5em;font-weight:600;color:var(--ink)}
 .map-note.ok{color:var(--gold-deep)}
 .m-bg{fill:var(--mist)}
@@ -794,10 +798,10 @@ footer strong{font-weight:600;color:var(--ink)}
     <h1 class="rise">Plombier à Gagny, <em>jusqu'à Val d'Europe.</em></h1>
 
     <div class="intro rise d1">
-      <p><b>Bryce Barek, artisan plombier depuis 2016.</b> Le prix annoncé est le prix payé. Vous m'appelez directement : je vous annonce le tarif, me déplace et réalise moi-même le travail. <strong>Plombier de parole.</strong></p>
+      <p><b>Bryce Barek, artisan plombier depuis 2016.</b></p>
       <ul class="chips">
         <li>Disponible 24h/24</li>
-        <li><span>SIRET</span>822 767 554 00014</li>
+        <li><a href="https://www.pappers.fr/entreprise/822767554" target="_blank" rel="noopener" title="Voir la fiche de l'entreprise sur Pappers"><span>SIRET</span>822 767 554 00014</a></li>
       </ul>
     </div>
 
@@ -867,13 +871,13 @@ footer strong{font-weight:600;color:var(--ink)}
     <div class="top-txt">
       <div>
         <p class="label">Rénovation</p>
-        <h2>Votre salle de bain, <em>refaite entièrement.</em></h2>
-        <p class="lead">Sur demande, Maison Barek rénove salle de bain et toilettes de A à Z.</p>
+        <h2>Salle de bain <em>et WC.</em></h2>
+        <p class="lead">Maison Barek refait aussi les salles de bain et les toilettes, du démontage à la pose.</p>
       </div>
       <div>
         <ul class="points">
-          <li><strong>Un seul interlocuteur</strong><span>L'artisan qui chiffre le chantier est celui qui le réalise.</span></li>
-          <li><strong>Devis gratuit et personnalisé</strong><span>Établi selon votre pièce et vos choix d'équipements.</span></li>
+          <li><strong>Devis gratuit</strong><span>Selon votre pièce et les équipements choisis.</span></li>
+          <li><strong>Un seul artisan</strong><span>Le même du devis à la fin du chantier.</span></li>
         </ul>
         <div class="cta"><a class="btn" href="#contact">Parler de mon projet</a></div>
       </div>
@@ -1200,7 +1204,7 @@ footer strong{font-weight:600;color:var(--ink)}
 <text class="m-dir" x="20" y="640">Paris</text><text class="m-dir" x="990" y="214" text-anchor="end">Meaux</text>
 </g></svg>
 <p class="map-note" id="map-note" aria-hidden="true"></p>
-<figcaption><span class="sw on"></span>Commune desservie, déplacement inclus <span class="sw off"></span>Hors secteur habituel · Touchez une commune pour vérifier.</figcaption>
+<figcaption><span class="lg"><span class="sw on"></span>Commune desservie, déplacement inclus</span><span class="lg"><span class="sw off"></span>Hors secteur habituel</span><span class="lg-hint">Touchez une commune pour vérifier.</span></figcaption>
       </figure>
     </div>
   </div>
@@ -1305,7 +1309,7 @@ footer strong{font-weight:600;color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <p><strong>Maison Barek</strong> · Plomberie, chauffage, rénovation · Bryce Barek EI, artisan plombier depuis 2016 · SIRET 822 767 554 00014 · <a href="mailto:B.plomberie.chauffage@gmail.com">B.plomberie.chauffage@gmail.com</a></p>
+    <p><strong>Maison Barek</strong> · Plomberie, chauffage, rénovation · Bryce Barek EI, artisan plombier depuis 2016 · <a href="https://www.pappers.fr/entreprise/822767554" target="_blank" rel="noopener" title="Voir la fiche de l'entreprise sur Pappers">SIRET 822 767 554 00014</a> · <a href="mailto:B.plomberie.chauffage@gmail.com">B.plomberie.chauffage@gmail.com</a></p>
     <div class="villes" id="villes">
       <h2>Plombier dans 76 communes, de Gagny à Val d'Europe</h2>
       <div><h3>Seine-Saint-Denis (93) :</h3> <ul><li>Aulnay-sous-Bois</li><li>Bobigny</li><li>Bondy</li><li>Clichy-sous-Bois</li><li>Coubron</li><li>Drancy</li><li>Gagny</li><li>Gournay-sur-Marne</li><li>Le Blanc-Mesnil</li><li>Le Raincy</li><li>Les Pavillons-sous-Bois</li><li>Livry-Gargan</li><li>Montfermeil</li><li>Montreuil</li><li>Neuilly-Plaisance</li><li>Neuilly-sur-Marne</li><li>Noisy-le-Grand</li><li>Noisy-le-Sec</li><li>Romainville</li><li>Rosny-sous-Bois</li><li>Sevran</li><li>Vaujours</li><li>Villemomble</li><li>Villepinte</li></ul></div>
