@@ -465,7 +465,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hh) + 12px)}
-body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--body);font-size:17px;font-weight:400;line-height:1.6}
+body{margin:0;overflow-x:clip;background:var(--mist);color:var(--ink);font-family:var(--body);font-size:17px;font-weight:400;line-height:1.6}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0}
@@ -498,35 +498,48 @@ section{padding:84px 0}
 @media (max-width:560px){.cta4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* En-tête fixe */
-.top{position:sticky;top:0;z-index:40;background:rgba(244,245,247,.96);border-bottom:1px solid var(--rule);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px)}
-.top .wrap{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand nav contact";align-items:center;gap:12px 28px;min-height:var(--hh)}
-.brand{grid-area:brand;display:flex;align-items:center;gap:12px;text-decoration:none}
+.top{position:sticky;top:0;z-index:40;background:rgba(244,245,247,.97);border-bottom:1px solid var(--rule);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px)}
+.top .wrap{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand nav phone" "brand nav vals";align-items:center;column-gap:28px;row-gap:3px;min-height:var(--hh);padding-top:12px;padding-bottom:12px}
+.brand{grid-area:brand;display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
 .wm{display:flex;flex-direction:column;line-height:1}
 .wm small{font-size:.64rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
 .wm strong{font-family:var(--display);font-size:1.65rem;font-weight:780;font-stretch:90%;letter-spacing:-.04em}
-.top nav{grid-area:nav;display:flex;justify-content:center;gap:4px 18px;flex-wrap:nowrap}
+.top nav{grid-area:nav;display:flex;justify-content:center;gap:4px 18px}
 .top nav a{font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:6px 0;border-bottom:1px solid transparent}
 .top nav a:hover{border-bottom-color:var(--gold)}
-.hcontact{grid-area:contact;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-decoration:none}
-.hcontact .phone{font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:lining-nums}
-.values{display:flex;align-items:center;gap:7px;font-size:.62rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--gold-deep);white-space:nowrap}
+.phone{grid-area:phone;justify-self:end;align-self:end;font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;text-decoration:none;font-variant-numeric:lining-nums}
+.values{grid-area:vals;justify-self:end;align-self:start;display:flex;align-items:center;gap:7px;font-size:.62rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--gold-deep);white-space:nowrap}
 .values li+li::before{content:"";display:inline-block;width:4px;height:4px;margin-right:7px;border-radius:50%;background:var(--gold);vertical-align:middle;transform:translateY(-1px)}
+.burger{grid-area:burger;display:none;width:46px;height:46px;padding:0;border:1px solid var(--ink);background:var(--sheet);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media (max-width:1180px){
-  :root{--hh:112px}
-  .top .wrap{grid-template-columns:auto 1fr;grid-template-areas:"brand contact" "nav nav";gap:0 16px;min-height:0;padding-top:10px}
-  .top nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px -22px 0;padding:2px 22px 6px;gap:20px;border-top:1px solid var(--rule)}
-  .top nav::-webkit-scrollbar{display:none}
+  :root{--hh:78px}
+  .top .wrap{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand phone burger" "brand vals burger";column-gap:14px}
+  .burger{display:flex}
+  .top nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;gap:0;padding:6px 22px 18px;background:var(--mist);border-bottom:1px solid var(--ink);box-shadow:0 18px 30px rgba(35,34,94,.16)}
+  .top.open nav{display:flex}
+  .top nav a{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0;font-size:.95rem;letter-spacing:.06em;border-bottom:1px solid var(--rule)}
+  .top nav a::after{content:"→";color:var(--gold-deep)}
+  .top nav a:last-child{border-bottom:0}
 }
 @media (max-width:520px){
-  :root{--hh:104px}
+  :root{--hh:90px}
+  .phone{align-self:center}
+  .top .wrap{grid-template-areas:"brand phone burger" "vals vals vals";column-gap:10px;row-gap:4px;padding-top:9px;padding-bottom:8px}
+  .values{padding-right:52px}
   .mark{width:40px;height:40px}
-  .wm small{font-size:.56rem;letter-spacing:.26em}
-  .wm strong{font-size:1.35rem}
-  .hcontact .phone{font-size:1.08rem}
-  .values{font-size:clamp(.5rem,2.5vw,.6rem);letter-spacing:.07em;gap:5px}
-  .values li+li::before{margin-right:5px;width:3px;height:3px}
-  .top nav a{font-size:.7rem}
+  .brand{gap:9px}
+  .wm small{font-size:.54rem;letter-spacing:.24em}
+  .wm strong{font-size:1.3rem}
+  .phone{font-size:1.05rem}
+  .values{font-size:.58rem;letter-spacing:.08em;gap:6px}
+  .values li+li::before{margin-right:6px;width:3px;height:3px}
+  .burger{width:42px;height:42px}
 }
+@media (max-width:370px){.values{font-size:.54rem;letter-spacing:.05em}}
 
 /* Logo : sceau qui tourne lentement, B compris */
 .mark{width:52px;height:52px;flex:none;display:block}
@@ -753,13 +766,13 @@ footer strong{font-weight:600;color:var(--ink)}
 </head>
 <body>
 
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#accueil" aria-label="Maison Barek, accueil">
       <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle class="lg-disc" cx="32" cy="32" r="25"/><g class="turn"><circle class="lg-ring" cx="32" cy="32" r="28.6"/><circle class="lg-bolt" cx="60.60" cy="32.00" r="2.1"/><circle class="lg-bolt" cx="52.22" cy="52.22" r="2.1"/><circle class="lg-bolt" cx="32.00" cy="60.60" r="2.1"/><circle class="lg-bolt" cx="11.78" cy="52.22" r="2.1"/><circle class="lg-bolt" cx="3.40" cy="32.00" r="2.1"/><circle class="lg-bolt" cx="11.78" cy="11.78" r="2.1"/><circle class="lg-bolt" cx="32.00" cy="3.40" r="2.1"/><circle class="lg-bolt" cx="52.22" cy="11.78" r="2.1"/><g transform="translate(32 32) scale(0.8) translate(-31.5 -32)"><path class="lg-b" d="M20 32H35A8 8 0 0 1 35 48H20V16H33A8 8 0 0 1 33 32H20"/><path class="lg-fit" d="M20 21.5V16H25.5M20 42.5V48H25.5M20 27.5V36.5M20 32H25"/><rect class="lg-col" x="15.7" y="20.6" width="8.6" height="1.8" rx=".5"/><rect class="lg-col" x="24.6" y="11.7" width="1.8" height="8.6" rx=".5"/><rect class="lg-col" x="15.7" y="41.6" width="8.6" height="1.8" rx=".5"/><rect class="lg-col" x="24.6" y="43.7" width="1.8" height="8.6" rx=".5"/><rect class="lg-col" x="15.7" y="26.6" width="8.6" height="1.8" rx=".5"/><rect class="lg-col" x="15.7" y="35.6" width="8.6" height="1.8" rx=".5"/><rect class="lg-col" x="24.1" y="27.7" width="1.8" height="8.6" rx=".5"/></g></g></svg>
       <span class="wm"><small>Maison</small><strong>Barek</strong></span>
     </a>
-    <nav aria-label="Navigation principale">
+    <nav id="menu" aria-label="Navigation principale">
       <a href="#diagnostic">Diagnostic</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#renovation">Rénovation</a>
@@ -768,10 +781,9 @@ footer strong{font-weight:600;color:var(--ink)}
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="hcontact" href="tel:+33660111480" aria-label="Appeler le 06 60 11 14 80">
-      <span class="phone">06 60 11 14 80</span>
-      <ul class="values" aria-label="Engagements"><li>Réactivité</li><li>Fiabilité</li><li>Transparence</li></ul>
-    </a>
+    <a class="phone" href="tel:+33660111480" aria-label="Appeler le 06 60 11 14 80">06 60 11 14 80</a>
+    <ul class="values" aria-label="Engagements"><li>Réactivité</li><li>Fiabilité</li><li>Transparence</li></ul>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -1531,6 +1543,15 @@ footer strong{font-weight:600;color:var(--ink)}
   function pickMap(p){inp.value=p.getAttribute('data-n');verdict(inp.value);}
   srv.concat(ctxp).forEach(function(p){p.addEventListener('click',function(){pickMap(p);});});
   srv.forEach(function(p){p.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pickMap(p);}});});
+
+  /* ---------- Menu burger ---------- */
+  var top=document.getElementById('top'), burger=document.getElementById('burger'), menu=document.getElementById('menu');
+  function setMenu(open){top.classList.toggle('open',open);burger.setAttribute('aria-expanded',open?'true':'false');burger.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');}
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true');});
+  menu.addEventListener('click',function(ev){if(ev.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&top.classList.contains('open')){setMenu(false);burger.focus();}});
+  document.addEventListener('click',function(ev){if(top.classList.contains('open')&&!top.contains(ev.target))setMenu(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>1180)setMenu(false);});
 
   /* ---------- Carrousel avant / après ---------- */
   var track=document.getElementById('car-track'), prev=document.getElementById('car-prev'), next=document.getElementById('car-next'), count=document.getElementById('car-count');
