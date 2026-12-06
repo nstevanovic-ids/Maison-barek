@@ -1,6 +1,6 @@
-# Maison Barek, plombier de parole
+# Plom Bryce
 
-Site vitrine de Maison Barek (Bryce Barek, artisan plombier depuis 2016) : plomberie, chauffage et rénovation de salle de bain, de Gagny à Val d'Europe.
+Site vitrine de Plom Bryce (anciennement B Plomberie & Chauffage ; Bryce Barek, artisan plombier depuis 2016) : plomberie, chauffage et rénovation de salle de bain, de Gagny à Val d'Europe.
 
 ## Contenu
 
@@ -21,10 +21,10 @@ Aucune dépendance à installer : le site s'ouvre tel quel dans un navigateur. S
 ## Mise en ligne (GitHub Pages)
 
 1. Settings › Pages › Source : « Deploy from a branch », branche `main`, dossier `/ (root)`.
-2. Pour le domaine `maisonbarek.fr` : renseigner le domaine dans Settings › Pages, puis créer chez le bureau d'enregistrement les enregistrements DNS indiqués par GitHub.
+2. Pour un domaine personnalisé (à choisir avec le nouveau nom) : renseigner le domaine dans Settings › Pages, puis créer chez le bureau d'enregistrement les enregistrements DNS indiqués par GitHub.
 
 ## À compléter avant la mise en ligne définitive
 
 - Balise `canonical` et balises `og:url` / `og:image` (emplacement commenté dans l'en-tête de `index.html`).
 - Mentions légales : adresse de l'entreprise, hébergeur, et mention de la source des contours de communes (IGN, Licence Ouverte).
-- Nom commercial « Maison Barek » à déclarer pour l'entreprise individuelle (SIRET 822 767 554 00014).
+- Nom commercial « Plom Bryce » à déclarer pour l'entreprise individuelle (SIRET 822 767 554 00014).
