@@ -662,7 +662,7 @@ setSound(AU.on);
 if(best>0){$('best-start').hidden=false;$('best-start').textContent='Votre record : '+best+' points';}
 layout();requestAnimationFrame(loop);
 window.__jeu={get st(){return st;},get d(){return d;},get lives(){return lives;},get fits(){return fits;},get brk(){return brk;},get onGround(){return onGround;},get W(){return W;},get H(){return H;},
-  spr:()=>SPR.idle.toDataURL(),get cp(){return cp;},cont,brkTest(tab){st='brk';brk=brkInit(tab);paused=false;},start,press,release,update,draw,score,setD(x){d=x;nextX=Math.max(nextX,x+W);ents=ents.filter(e=>e.x>x-120);}};
+  spr:()=>SPR.idle.toDataURL(),runSheet:()=>mk(88,33,(x)=>{SPR.run.forEach((s,i)=>x.drawImage(s,i*22,1+[0,-1,0,-1][i]));}).toDataURL(),get cp(){return cp;},cont,brkTest(tab){st='brk';brk=brkInit(tab);paused=false;},start,press,release,update,draw,score,setD(x){d=x;nextX=Math.max(nextX,x+W);ents=ents.filter(e=>e.x>x-120);}};
 })();
 
 

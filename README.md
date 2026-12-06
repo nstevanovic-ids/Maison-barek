@@ -6,7 +6,7 @@ Site vitrine de Plom Bryce (anciennement B Plomberie & Chauffage ; Bryce Barek, 
 
 - `index.html` : la page complète (styles, scripts, carte vectorielle du secteur et données structurées pour Google sont intégrés).
 - `jeu.html` : le mini-jeu, autonome (aucune dépendance).
-- `img/` : photos des prestations (bandeaux) et de la rénovation avant/après (`reno-1` à `reno-4`), sprite du mini-jeu (`jeu-bryce.png`).
+- `img/` : photos des prestations (bandeaux) et de la rénovation avant/après (`reno-1` à `reno-4`), sprite animé du mini-jeu (`jeu-bryce-run.png`).
 
 Aucune dépendance à installer : le site s'ouvre tel quel dans un navigateur. Seule la police Bricolage Grotesque est chargée depuis Google Fonts.
 
