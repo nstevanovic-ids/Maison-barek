@@ -5,16 +5,18 @@ Site vitrine de Maison Barek (Bryce Barek, artisan plombier depuis 2016) : plomb
 ## Contenu
 
 - `index.html` : la page complète (styles, scripts, carte vectorielle du secteur et données structurées pour Google sont intégrés).
-- `img/` : photos des prestations et de la rénovation avant/après.
+- `img/` : photos des prestations (bandeaux) et de la rénovation avant/après (`reno-1` à `reno-4`).
 
 Aucune dépendance à installer : le site s'ouvre tel quel dans un navigateur. Seule la police Bricolage Grotesque est chargée depuis Google Fonts.
 
 ## Fonctions
 
-- Diagnostic guidé : le visiteur choisit son problème et obtient la prestation, le prix et un message prêt à envoyer.
-- Carte des prix avec photos.
-- Vérificateur de commune et carte interactive des 67 communes desservies.
-- Gestes d'urgence, questions fréquentes, contact par appel, SMS, WhatsApp ou e-mail.
+- En-tête fixe avec menu, numéro de téléphone et engagements (Réactivité, Fiabilité, Transparence).
+- Diagnostic guidé : le visiteur choisit son problème et obtient la prestation, le prix tout compris et un message prêt à envoyer (appel, WhatsApp, SMS ou e-mail).
+- Carte des prix avec photos ; tous les prix comprennent main d'œuvre, déplacement et fournitures (la recherche de fuite n'en demande pas).
+- Carrousel avant/après d'une salle de bain sous combles, 4 points de vue.
+- Vérificateur de commune avec suggestions dès la première lettre, et carte interactive des 76 communes desservies.
+- Bons gestes, questions fréquentes, contact, liste des communes en bas de page pour le référencement.
 
 ## Mise en ligne (GitHub Pages)
 
