@@ -5,7 +5,8 @@ Site vitrine de Plom Bryce (anciennement B Plomberie & Chauffage ; Bryce Barek, 
 ## Contenu
 
 - `index.html` : la page complète (styles, scripts, carte vectorielle du secteur et données structurées pour Google sont intégrés).
-- `img/` : photos des prestations (bandeaux) et de la rénovation avant/après (`reno-1` à `reno-4`).
+- `jeu.html` : le mini-jeu, autonome (aucune dépendance).
+- `img/` : photos des prestations (bandeaux) et de la rénovation avant/après (`reno-1` à `reno-4`), sprite du mini-jeu (`jeu-bryce.png`).
 
 Aucune dépendance à installer : le site s'ouvre tel quel dans un navigateur. Seule la police Bricolage Grotesque est chargée depuis Google Fonts.
 
@@ -17,6 +18,7 @@ Aucune dépendance à installer : le site s'ouvre tel quel dans un navigateur. S
 - Carrousel avant/après d'une salle de bain sous combles, 4 points de vue.
 - Vérificateur de commune avec suggestions dès la première lettre, et carte interactive des 76 communes desservies.
 - Bons gestes, questions fréquentes, contact, liste des communes en bas de page pour le référencement.
+- Mini-jeu « La tournée de Bryce » (`jeu.html`, page à part) : course en pixel art de Gagny à Val d'Europe, puis casse-briques en trois tableaux dans le siphon. Bouton d'accès en bas de la page d'accueil.
 
 ## Mise en ligne (GitHub Pages)
 
